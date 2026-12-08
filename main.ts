@@ -2,8 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const MAX_EXCUSE_CHARS = 180;
 
+// The excuse the agent deploys: the autoscaler did its
+// job perfectly, four hundred times, and nobody here is
+// sorry enough.
 const excuseLine =
-  "Our webhook retries were idempotent; the duplicate invoices they created were not.";
+  "Autoscaling worked: we now have 400 copies of the broken build.";
 
 function checkExcuseLine(line: string): string {
   if (line.trim().length === 0) {
